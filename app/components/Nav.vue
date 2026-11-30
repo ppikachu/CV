@@ -111,14 +111,24 @@ onUnmounted(() => {
 	stopObserver?.()
 })
 
-const navItems = computed<NavigationMenuItem[]>(() =>
-	NAV_SECTIONS.map(({ id, labelKey }) => ({
+const partnerPath = computed(() => localePath('/partner'))
+
+const navItems = computed<NavigationMenuItem[]>(() => [
+	...NAV_SECTIONS.map(({ id, labelKey }) => ({
 		label: t(labelKey),
 		to: isHome.value ? `#${id}` : localePath({ path: '/', hash: `#${id}` }),
 		active: isHome.value && activeSection.value === id,
 		onSelect: () => onNavClick(id)
-	}))
-)
+	})),
+	{
+		label: t('nav_partner'),
+		to: partnerPath.value,
+		active: route.path === partnerPath.value || route.path === `${partnerPath.value}/`,
+		onSelect: () => {
+			isMenuOpen.value = false
+		}
+	}
+])
 </script>
 
 <template>

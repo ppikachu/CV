@@ -103,9 +103,6 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    server: {
-      allowedHosts: true
-    },
     plugins: [
       glsl({
         warnDuplicatedImports: false

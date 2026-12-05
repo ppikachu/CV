@@ -15,7 +15,8 @@ export default defineAppConfig({
 			chevronRight: 'i-pixelarticons-chevron-right',
 			arrowLeft: 'i-pixelarticons-arrow-left',
 			arrowRight: 'i-pixelarticons-arrow-right',
-			search: 'i-pixelarticons-search'
+			search: 'i-pixelarticons-search',
+			success: 'i-pixelarticons-check'
 		},
 		header: {
 			slots: {
@@ -65,12 +66,30 @@ export default defineAppConfig({
 				base: 'my-4 leading-6 marker:text-primary'
 			}
 		},
+		pageHero: {
+			slots: {
+				container: 'px-0 sm:px-0 lg:px-0 py-12 sm:py-16 lg:py-20 gap-8 sm:gap-y-12',
+				headline: 'font-mono uppercase text-xs tracking-wider text-primary',
+				title: 'font-heading font-extrabold tracking-tight text-primary text-4xl sm:text-5xl',
+				description: 'text-lg text-default',
+				footer: 'mt-8',
+				links: 'gap-x-4 gap-y-3'
+			}
+		},
 		pageFeature: {
 			slots: {
 				root: 'mt-24',
 				wrapper: 'space-y-4 mb-6',
 				title: 'font-heading font-extrabold tracking-tight text-primary text-3xl md:text-4xl leading-7',
 				description: 'text-lg text-default'
+			}
+		},
+		pricingPlan: {
+			slots: {
+				titleWrapper: 'flex flex-wrap items-center gap-3',
+				title: 'font-heading font-extrabold tracking-tight text-primary whitespace-normal overflow-visible text-clip',
+				feature: 'flex items-start gap-2 min-w-0',
+				featureTitle: 'text-muted text-sm leading-snug whitespace-normal overflow-visible text-clip'
 			}
 		},
 		blogPost: {

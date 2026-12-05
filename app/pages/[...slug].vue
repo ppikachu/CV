@@ -151,17 +151,12 @@ const links = computed<ButtonProps[]>(() => [
 ])
 
 const runtimeConfig = useRuntimeConfig()
-const siteUrl = computed(() => (runtimeConfig.public.HOST || 'https://toyos.ar').replace(/\/$/, ''))
-
-const formatAbsoluteUrl = (path?: string) => {
-  if (!path) return undefined
-  if (path.startsWith('http://') || path.startsWith('https://')) return path
-  return `${siteUrl.value}${path.startsWith('/') ? '' : '/'}${path}`
-}
+const { siteUrl, ogImageUrl, formatAbsoluteUrl } = useOgImage()
 
 const pageTitle = computed(() => data.value?.title ? `${data.value.title} · ${runtimeConfig.public.NAME}` : t('seo_title'))
 const pageDescription = computed(() => data.value?.description || t('seo_description'))
-const pageImage = computed(() => formatAbsoluteUrl(data.value?.image) || `${siteUrl.value}${runtimeConfig.public.OG_IMAGE}`)
+const hasCustomImage = computed(() => Boolean(data.value?.image))
+const pageImage = computed(() => formatAbsoluteUrl(data.value?.image) || ogImageUrl.value)
 
 useSeoMeta({
   title: pageTitle,
@@ -169,6 +164,9 @@ useSeoMeta({
   ogTitle: pageTitle,
   ogDescription: pageDescription,
   ogImage: pageImage,
+  ogImageWidth: computed(() => hasCustomImage.value ? undefined : 1200),
+  ogImageHeight: computed(() => hasCustomImage.value ? undefined : 630),
+  ogImageType: computed(() => hasCustomImage.value ? undefined : 'image/png'),
   ogUrl: computed(() => `${siteUrl.value}${route.path}`),
   twitterTitle: pageTitle,
   twitterDescription: pageDescription,

@@ -1,3 +1,11 @@
+<script setup lang="ts">
+useServerSeoMeta({
+	ogImageWidth: 1200,
+	ogImageHeight: 630,
+	ogImageType: 'image/png'
+})
+</script>
+
 <template>
 	<div class="flex flex-col relative">
 		<!-- Main Content (scrolls over the sticky bottom contact section) -->

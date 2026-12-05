@@ -111,7 +111,7 @@ onUnmounted(() => {
 	stopObserver?.()
 })
 
-const partnerPath = computed(() => localePath('/partner'))
+const servicesPath = computed(() => localePath({ name: 'servicios' }))
 
 const navItems = computed<NavigationMenuItem[]>(() => [
 	...NAV_SECTIONS.map(({ id, labelKey }) => ({
@@ -121,9 +121,9 @@ const navItems = computed<NavigationMenuItem[]>(() => [
 		onSelect: () => onNavClick(id)
 	})),
 	{
-		label: t('nav_partner'),
-		to: partnerPath.value,
-		active: route.path === partnerPath.value || route.path === `${partnerPath.value}/`,
+		label: t('nav_services'),
+		to: servicesPath.value,
+		active: route.path === servicesPath.value || route.path === `${servicesPath.value}/`,
 		onSelect: () => {
 			isMenuOpen.value = false
 		}

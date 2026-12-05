@@ -70,8 +70,10 @@ export default defineNuxtConfig({
     public: {
       NAME: "Santiago Toyos",
       DESCRIPTION: "Santiago Toyos - Designer / Creative Developer | Design · Motion · Interactive · Code",
-      OG_IMAGE: "/OG.png",
-      TWITTER_IMAGE: "/twitter.png",
+      OG_IMAGE: "/OG-es.png",
+      OG_IMAGE_ES: "/OG-es.png",
+      OG_IMAGE_EN: "/OG-en.png",
+      TWITTER_IMAGE: "/OG-es.png",
       ICON: "/icon.png",
       // used by useSeoMeta ogUrl:
       HOST:

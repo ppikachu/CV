@@ -1,11 +1,8 @@
 <script setup lang="ts">
-const runtimeConfig = useRuntimeConfig()
 const { t, locale } = useI18n()
 const route = useRoute()
 
-const siteUrl = computed(() => (runtimeConfig.public.HOST || 'https://toyos.ar').replace(/\/$/, ''))
-const ogImageUrl = computed(() => `${siteUrl.value}${runtimeConfig.public.OG_IMAGE}`)
-const twitterImageUrl = computed(() => `${siteUrl.value}${runtimeConfig.public.TWITTER_IMAGE}`)
+const { siteUrl, ogImageUrl } = useOgImage()
 
 const title = computed(() => t('seo_title'))
 const description = computed(() => t('seo_description'))
@@ -19,7 +16,7 @@ useServerSeoMeta({
 	ogUrl: computed(() => `${siteUrl.value}${route.path}`),
 	twitterTitle: title,
 	twitterDescription: description,
-	twitterImage: twitterImageUrl,
+	twitterImage: ogImageUrl,
 	twitterCard: 'summary_large_image'
 })
 

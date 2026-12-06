@@ -64,6 +64,19 @@ const plans = computed<PricingPlanProps[]>(() => [
 		}
 	},
 	{
+		title: t('plan_video_title'),
+		description: t('plan_video_desc'),
+		features: [
+			t('plan_video_f1'),
+			t('plan_video_f2'),
+			t('plan_video_f3')
+		],
+		button: {
+			label: t('plan_video_cta'),
+			to: mailtoHref(t('mail_subject_video'))
+		}
+	},
+	{
 		title: t('plan_care_title'),
 		description: t('plan_care_desc'),
 		features: [
@@ -182,7 +195,12 @@ useHead({
 				}"
 			/>
 
-			<UPricingPlans :plans="plans" />
+			<UPricingPlans
+				:plans="plans"
+				:ui="{
+					base: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6'
+				}"
+			/>
 		</section>
 
 		<section id="como-trabajo">
@@ -233,25 +251,26 @@ useHead({
 <i18n lang="json">
 {
 	"es": {
-		"seo_title": "Servicios · Diseño y desarrollo front-end",
-		"seo_desc": "Diseño visual, UX/UI, motion y desarrollo front-end en Nuxt, Vue y 3D/WebGL para estudios, agencias y startups.",
+		"seo_title": "Servicios · Diseño, motion y desarrollo front-end",
+		"seo_desc": "Diseño visual, UX/UI, video, motion y desarrollo front-end en Nuxt, Vue y 3D/WebGL para estudios, agencias y startups.",
 		"hero_headline": "Servicios",
-		"hero_title": "Diseño y desarrollo front-end para estudios y equipos",
-		"hero_desc": "Hace más de 20 años trabajo entre el diseño visual, el movimiento y el código. Me sumo a estudios, agencias y startups para diseñar y construir sitios, interfaces y piezas interactivas en Nuxt, Vue y 3D/WebGL.",
+		"hero_title": "Diseño, motion y desarrollo front-end para estudios y equipos",
+		"hero_desc": "Hace más de 20 años trabajo entre el diseño visual, el movimiento y el código. Me sumo a estudios, agencias y startups para crear sitios web, piezas interactivas en 3D/WebGL, motion y video.",
 		"cta_primary": "Escribime",
 		"cta_secondary": "Ver modalidades",
 		"mail_subject_intro": "Consulta — Santiago Toyos",
 		"mail_subject_monthly": "Consulta acompañamiento mensual",
 		"mail_subject_project": "Consulta proyecto puntual",
+		"mail_subject_video": "Consulta video y motion",
 		"mail_subject_care": "Consulta mantenimiento y mejoras",
 		"plans_title": "Modalidades de trabajo",
-		"plans_desc": "Tres formas simples de trabajar juntos, según lo que necesites resolver.",
+		"plans_desc": "Cuatro formas simples de trabajar juntos, según lo que necesites resolver.",
 		"plan_monthly_title": "Acompañamiento mensual",
 		"plan_monthly_desc": "Para estudios, agencias o equipos de producto que necesitan respaldo continuo en diseño y front-end.",
 		"plan_monthly_f1": "Diseño UX/UI e implementación en Nuxt, Vue y Tailwind",
 		"plan_monthly_f2": "Interacciones, motion y 3D/WebGL (Three.js y shaders)",
 		"plan_monthly_f3": "Auditoría de rendimiento, accesibilidad, SEO y buenas prácticas web",
-		"plan_monthly_f4": "Integración directa a tu Slack, Linear o GitHub",
+		"plan_monthly_f4": "Integración directa a tu Slack, GitHub o la herramienta que use tu equipo",
 		"plan_monthly_cta": "Consultar por mensual",
 		"plan_project_title": "Proyecto puntual",
 		"plan_project_desc": "Un entregable concreto y acotado, ideal para una necesidad específica o para probar cómo trabajamos.",
@@ -259,6 +278,12 @@ useHead({
 		"plan_project_f2": "Una sección interactiva, animación o shader a medida",
 		"plan_project_f3": "Entrega lista para producción y traspaso limpio del código",
 		"plan_project_cta": "Consultar por proyecto",
+		"plan_video_title": "Video y motion",
+		"plan_video_desc": "Piezas audiovisuales, animación y postproducción para campañas, productos o proyectos editoriales.",
+		"plan_video_f1": "Motion graphics, animación 2D/3D y visuales generativos",
+		"plan_video_f2": "Edición de video, composición digital (VFX) y color",
+		"plan_video_f3": "Postproducción, sonido y entregas listas para web, redes o broadcast",
+		"plan_video_cta": "Consultar por video",
 		"plan_care_title": "Mantenimiento y mejoras",
 		"plan_care_desc": "Para sitios ya publicados que necesitan mantenerse rápidos, actualizados y prolijos.",
 		"plan_care_f1": "Soporte y evolución en Nuxt, Vue o WordPress",
@@ -270,35 +295,36 @@ useHead({
 		"pillar_1_title": "Diseño y código juntos",
 		"pillar_1_desc": "Hago el diseño y lo paso a código yo mismo, sin perder criterio en el camino. También uso herramientas de IA en el día a día para iterar más rápido, siempre con control manual sobre el resultado.",
 		"pillar_2_title": "Directo o detrás de escena",
-		"pillar_2_desc": "Puedo sumarme a tu equipo como uno más o trabajar por atrás entregando repositorios y previews listos para tus clientes.",
+		"pillar_2_desc": "Puedo sumarme a tu equipo como uno más o trabajar en segundo plano entregando repositorios y previews listos para tus clientes.",
 		"pillar_3_title": "Pocas reuniones",
-		"pillar_3_desc": "Prefiero trabajar por Slack, GitHub, Linear o mail con avances concretos y videos cortos cuando hace falta explicar algo, dejando las llamadas para lo necesario.",
+		"pillar_3_desc": "Prefiero trabajar por Slack, GitHub, mail o la herramienta que use tu equipo, con avances concretos y videos cortos cuando hace falta explicar algo, dejando las llamadas para lo necesario.",
 		"pillar_4_title": "Horario y acuerdos simples",
-		"pillar_4_desc": "Estoy en Buenos Aires (UTC-3), con buen margen de horario para Latinoamérica, EE. UU. y tarde de Europa. Sin contratos anuales; facturo en Argentina o al exterior.",
+		"pillar_4_desc": "Estoy en Buenos Aires (UTC-3), con buen margen de horario para Latinoamérica, EE. UU. y tarde de Europa. Sin contratos anuales; acuerdos claros y flexibles.",
 		"cta_title": "¿Tenés algo en mente?",
 		"cta_desc": "Mandame un mail contándome en qué andás y qué necesitás resolver. Te respondo con una idea clara de cómo encararlo.",
 		"cta_back": "Ver portfolio"
 	},
 	"en": {
-		"seo_title": "Services · Design & Front-End Development",
-		"seo_desc": "Visual design, UX/UI, motion, and front-end development in Nuxt, Vue, and 3D/WebGL for studios, agencies, and startups.",
+		"seo_title": "Services · Design, Motion & Front-End Development",
+		"seo_desc": "Visual design, UX/UI, video, motion, and front-end development in Nuxt, Vue, and 3D/WebGL for studios, agencies, and startups.",
 		"hero_headline": "Services",
-		"hero_title": "Design and front-end development for studios and teams",
-		"hero_desc": "For over 20 years I've worked across visual design, motion, and code. I join studios, agencies, and startups to design and build websites, interfaces, and interactive work in Nuxt, Vue, and 3D/WebGL.",
+		"hero_title": "Design, motion, and front-end development for studios and teams",
+		"hero_desc": "For over 20 years I've worked across visual design, motion, and code. I join studios, agencies, and startups to build websites, interactive 3D/WebGL work, animation, and video.",
 		"cta_primary": "Get in touch",
 		"cta_secondary": "See options",
 		"mail_subject_intro": "Inquiry — Santiago Toyos",
 		"mail_subject_monthly": "Monthly collaboration inquiry",
 		"mail_subject_project": "Scoped project inquiry",
+		"mail_subject_video": "Video & motion inquiry",
 		"mail_subject_care": "Maintenance & polish inquiry",
 		"plans_title": "Ways to work together",
-		"plans_desc": "Three straightforward setups depending on what you need.",
+		"plans_desc": "Four straightforward setups depending on what you need.",
 		"plan_monthly_title": "Monthly collaboration",
 		"plan_monthly_desc": "For studios, agencies, or product teams that need steady help with design and front-end.",
 		"plan_monthly_f1": "UX/UI design and implementation in Nuxt, Vue, and Tailwind",
 		"plan_monthly_f2": "Interactions, motion, and 3D/WebGL (Three.js & shaders)",
 		"plan_monthly_f3": "Performance, accessibility, SEO, and web best-practices audits",
-		"plan_monthly_f4": "Direct communication in your Slack, Linear, or GitHub",
+		"plan_monthly_f4": "Direct communication in your Slack, GitHub, or whatever tools your team uses",
 		"plan_monthly_cta": "Ask about monthly",
 		"plan_project_title": "Scoped project",
 		"plan_project_desc": "One clear deliverable, useful for a specific build or as a first project together.",
@@ -306,6 +332,12 @@ useHead({
 		"plan_project_f2": "A custom interactive section, animation, or shader",
 		"plan_project_f3": "Clean, production-ready code handover",
 		"plan_project_cta": "Ask about a project",
+		"plan_video_title": "Video & motion",
+		"plan_video_desc": "Motion design, animation, and post-production for campaigns, products, or editorial pieces.",
+		"plan_video_f1": "Motion graphics, 2D/3D animation, and generative visuals",
+		"plan_video_f2": "Video editing, compositing (VFX), and color grading",
+		"plan_video_f3": "Post-production, sound, and deliverables for web, social, or broadcast",
+		"plan_video_cta": "Ask about video",
 		"plan_care_title": "Maintenance & polish",
 		"plan_care_desc": "For live websites that need to stay fast, up to date, and well cared for.",
 		"plan_care_f1": "Ongoing support for Nuxt, Vue, or WordPress",
@@ -319,9 +351,9 @@ useHead({
 		"pillar_2_title": "Embedded or behind the scenes",
 		"pillar_2_desc": "I can join your team directly or work in the background, handing over clean repos and previews for your clients.",
 		"pillar_3_title": "Light on meetings",
-		"pillar_3_desc": "Mostly async through Slack, GitHub, Linear, or email, with real progress links and short screen recordings when needed. Calls only when they actually help.",
+		"pillar_3_desc": "Mostly async through Slack, GitHub, email, or your team's tools, with real progress links and short screen recordings when needed. Calls only when they actually help.",
 		"pillar_4_title": "Timezone & simple terms",
-		"pillar_4_desc": "Based in Buenos Aires (UTC-3), overlapping with the Americas, US East Coast, and European afternoons. No annual contracts; international invoicing via wire, Wise, or Payoneer.",
+		"pillar_4_desc": "Based in Buenos Aires (UTC-3), overlapping with the Americas, US East Coast, and European afternoons. No annual contracts; simple, flexible agreements.",
 		"cta_title": "Have something in mind?",
 		"cta_desc": "Send me a short email with what you're working on and what you need help with. I'll get back to you with a clear take on how we could approach it.",
 		"cta_back": "View portfolio"
